@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GameThread — Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .profile-page-clean {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-top: 100px;
+        }
+
+        /* Баннер */
+        .profile-clean-banner {
+            height: 280px;
+            width: 100%;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #7c4dff, #00e5ff);
+            opacity: 0.25;
+        }
+        .profile-clean-top {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-end !important;
+            padding: 0 25px !important;
+            margin-top: -70px !important;
+        }
+
+        .profile-clean-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: #222;
+            border: 4px solid #05060d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-clean-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-management-btns {
+            display: flex !important;
+            gap: 12px !important;
+            margin-bottom: 10px !important;
+            margin-top: 0 !important;
+        }
+
+        .profile-clean-edit-btn, #logoutBtn, #followBtn {
+            all: unset !important;
+            box-sizing: border-box !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px !important;
+            border-radius: 50px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: 0.2s !important;
+            height: 38px !important;
+            margin: 0 !important;
+        }
+
+        .profile-clean-edit-btn {
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+        }
+
+        .profile-clean-edit-btn:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        #followBtn {
+            background: white !important;
+            color: black !important;
+            border: none !important;
+        }
+
+        #followBtn:hover {
+            background: #e6e6e6 !important;
+        }
+
+        #followBtn.following {
+            background: transparent !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        #logoutBtn {
+            border: 1px solid #ff4d4d !important;
+            color: #ff4d4d !important;
+        }
+
+        #logoutBtn:hover {
+            background: rgba(255, 77, 77, 0.1) !important;
+        }
+
+        .profile-clean-info {
+            padding: 0 25px;
+            margin-top: 15px;
+        }
+
+        .profile-clean-name {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .profile-clean-username {
+            color: #9aa0a6;
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        .profile-clean-stats {
+            margin-top: 12px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .profile-clean-stats span {
+            font-size: 14px;
+            color: #9aa0a6;
+        }
+
+        .profile-clean-stats b {
+            color: white;
+        }
+        .feed-tabs {
+            display: flex;
+            gap: 25px;
+            margin: 25px 0 15px 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .feed-tab {
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #888;
+            transition: 0.2s;
+            position: relative;
+        }
+        .feed-tab.active {
+            color: #fff;
+        }
+        .feed-tab.active::after {
+            content: "";
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #7c4dff;
+        }
+
+        #myManagement, #followBtn, #creationSection {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="profilepagee">
+    <canvas id="stars"></canvas>
+
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <h3>Edit Profile</h3>
+            <div class="edit-avatar-section">
+                <div class="edit-avatar-preview" id="avatarPreview"></div>
+                <div class="custom-upload">
+                    <label for="avatarInput" class="upload-btn">Choose avatar</label>
+                    <input type="file" id="avatarInput" accept="image/*" hidden>
+                </div>
+            </div>
+            <input type="text" id="editNameInput" placeholder="Display name">
+            <input type="text" id="editUsernameInput" placeholder="Username">
+            <textarea id="editBioInput" placeholder="Bio"></textarea>
+            <div class="edit-actions">
+                <button class="secondary-btn" id="cancelEditBtn">Cancel</button>
+                <button class="primary-btn" id="saveProfileBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-modal" id="deleteModal">
+        <div class="edit-modal-content">
+            <h3>Удалить пост?</h3>
+            <p style="color: #888; margin: 15px 0;">Это действие нельзя будет отменить.</p>
+            <div class="edit-actions">
+                <button class="secondary-btn" id="cancelDeleteBtn">Отмена</button>
+                <button class="primary-btn" id="confirmDeleteBtn" style="background: #ff4d4d; border-color: #ff4d4d;">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="logo-area" onclick="window.location.href='forum.html'" style="cursor:pointer">
+            <img src="logo.png" class="logo" alt="Logo">
+            <span>GameThread</span>
+        </div>
+        <nav class="tabs">
+            <a href="forum.html">Forum</a>
+            <a href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a>Market</a>
+            <a href="news.html">News</a>
+        </nav>
+        <div class="auth-links">
+            <a href="#" class="login-link">Settings</a>
+        </div>
+    </header>
+
+    <div class="header-divider"></div>
+
+    <div class="profile-page-clean">
+        <div class="profile-clean-banner"></div>
+        <div class="profile-clean-content">
+            <div class="profile-clean-top">
+                <div class="profile-clean-avatar" id="avatarCircle">
+                    <img id="avatarImg" src="" alt="Avatar" style="display:none;">
+                    <span id="avatarLetter"></span>
+                </div>
+                <div class="profile-management-btns">
+                    <div id="myManagement" style="gap: 12px;">
+                        <button class="profile-clean-edit-btn" id="openEditBtn">Edit profile</button>
+                        <button id="logoutBtn">Log Out</button>
+                    </div>
+                    <button id="followBtn">Follow</button>
+                </div>
+            </div>
+
+            <div class="profile-clean-info">
+                <h2 class="profile-clean-name" id="displayName"></h2>
+                <div class="profile-clean-username">@<span id="usernameTag"></span></div>
+                <div class="profile-clean-meta">Joined <span id="joinDate"></span></div>
+                <div class="profile-clean-stats">
+                    <span><b id="followersCount">0</b> Followers</span>
+                    <span><b id="followingCount">0</b> Following</span>
+                </div>
+            </div>
+        </div>
+
+        <main class="forum-container">
+            <section class="post-creation" id="creationSection">
+                <textarea id="postInput" placeholder="Что нового?"></textarea>
+                <div id="mediaPreview" style="margin: 10px 0; display: none; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #333;"></div>
+                <div class="post-actions" style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                    <div class="attach-media">
+                        <label for="postMediaInput" style="cursor: pointer; color: #888; font-size: 0.85rem; display: flex; align-items: center; gap: 5px;">
+                            <span style="font-size: 1.2rem;">📷</span> Фото / Видео
+                        </label>
+                        <input type="file" id="postMediaInput" accept="image/*,video/*" hidden>
+                    </div>
+                    <button id="sendPostBtn">Опубликовать</button>
+                </div>
+            </section>
+
+            <div class="feed-tabs">
+                <div id="tabAll" class="feed-tab active">Посты пользователя</div>
+                <div id="tabFollowing" class="feed-tab">Лента подписок</div>
+            </div>
+
+            <section id="postsFeed"></section>
+        </main>
+    </div>
+
+    <script src="stars.js"></script>
+    <script>
+        const API_URL = "http://localhost:3000/api";
+        const currentUserId = localStorage.getItem("currentUser");
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUserId = urlParams.get('id') || currentUserId;
+        const isMyProfile = String(targetUserId) === String(currentUserId);
+
+        let currentAvatarBase64 = "";
+        let selectedMediaBase64 = null;
+        let postIdToDelete = null;
+        let currentTab = 'user'; // юзер или фолловер
+
+        async function loadProfile() {
+            if (!targetUserId) { window.location.href = "login.html"; return; }
+            try {
+                const response = await fetch(`${API_URL}/profile/${targetUserId}`);
+                const user = await response.json();
+
+                document.getElementById("displayName").textContent = user.displayName || user.username;
+                document.getElementById("usernameTag").textContent = user.username.toLowerCase();
+                document.getElementById("joinDate").textContent = user.created || "Unknown";
+                
+                document.getElementById("followingCount").textContent = user.following ? user.following.length : 0;
+                document.getElementById("followersCount").textContent = user.followers ? user.followers.length : 0;
+
+                const avatarImg = document.getElementById("avatarImg");
+                const avatarLetter = document.getElementById("avatarLetter");
+                if (user.avatar) {
+                    avatarImg.src = user.avatar;
+                    avatarImg.style.display = "block";
+                    avatarLetter.style.display = "none";
+                    currentAvatarBase64 = user.avatar;
+                    document.getElementById("avatarPreview").style.backgroundImage = `url(${user.avatar})`;
+                } else {
+                    avatarImg.style.display = "none";
+                    avatarLetter.style.display = "block";
+                    avatarLetter.textContent = user.username.slice(0, 2).toUpperCase();
+                }
+
+                if (isMyProfile) {
+                    document.getElementById("myManagement").style.setProperty('display', 'flex', 'important');
+                    document.getElementById("creationSection").style.setProperty('display', 'block', 'important');
+                } else {
+                    const followBtn = document.getElementById("followBtn");
+                    followBtn.style.setProperty('display', 'inline-flex', 'important');
+                    
+                    const amIFollowing = user.followers && user.followers.includes(String(currentUserId));
+                    if (amIFollowing) {
+                        followBtn.classList.add("following");
+                        followBtn.textContent = "Following";
+                    }
+
+                    followBtn.onclick = async () => {
+                        const res = await fetch(`${API_URL}/follow`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ myId: currentUserId, targetId: targetUserId })
+                        });
+                        if (res.ok) location.reload();
+                    };
+                }
+
+                document.getElementById("editNameInput").value = user.displayName || user.username;
+                document.getElementById("editUsernameInput").value = user.username;
+                document.getElementById("editBioInput").value = user.bio || "";
+
+            } catch (err) { console.error("Ошибка загрузки:", err); }
+        }
+
+        async function loadPosts() {
+            const feed = document.getElementById("postsFeed");
+            
+            // выбор юрл
+            let url = (currentTab === 'user')
+                ? `${API_URL}/posts` 
+                : `${API_URL}/posts/following/${currentUserId}`;
+
+            try {
+                const response = await fetch(url);
+                const allPosts = await response.json();
+                
+                // Если мы на вкладке юзера фильтруем посты только этого человека
+                const displayPosts = (currentTab === 'user') 
+                    ? allPosts.filter(post => String(post.authorId) === String(targetUserId))
+                    : allPosts;
+
+                if (displayPosts.length === 0) {
+                    feed.innerHTML = '<div style="color:gray; padding:40px; text-align:center;">Постов пока нет.</div>';
+                    return;
+                }
+
+                feed.innerHTML = displayPosts.map(post => {
+                    let mediaHtml = post.media ? (post.media.includes("data:image/") 
+                        ? `<img src="${post.media}" style="width:100%; border-radius:8px; margin-top:12px;">`
+                        : `<video src="${post.media}" controls style="width:100%; border-radius:8px; margin-top:12px;"></video>`) : "";
+                    
+                    const canDelete = String(post.authorId) === String(currentUserId);
+                    const deleteBtn = canDelete ? `<button onclick="openDeleteModal('${post.id}')" style="background:none; border:none; color:#ff4d4d; cursor:pointer; font-size:1.4rem;">&times;</button>` : "";
+
+                    return `
+                        <div class="post-card" style="background:rgba(255,255,255,0.03); border:1px solid #333; padding:18px; border-radius:12px; margin-top:15px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <a href="profile.html?id=${post.authorId}" style="color:#7c4dff; text-decoration:none; font-weight:700;">@${post.author}</a>
+                                ${deleteBtn}
+                            </div>
+                            <p style="margin-top:10px; color:#ccc; white-space: pre-wrap;">${post.content}</p>
+                            ${mediaHtml}
+                        </div>`;
+                }).join("");
+            } catch (err) { console.error("Ошибка постов:", err); }
+        }
+
+        //  Обработка переключения 
+        document.getElementById("tabAll").onclick = () => {
+            currentTab = 'user';
+            document.getElementById("tabAll").classList.add("active");
+            document.getElementById("tabFollowing").classList.remove("active");
+            loadPosts();
+        };
+
+        document.getElementById("tabFollowing").onclick = () => {
+            currentTab = 'following';
+            document.getElementById("tabFollowing").classList.add("active");
+            document.getElementById("tabAll").classList.remove("active");
+            loadPosts();
+        };
+
+        // Вспомогательные функции 
+
+        async function saveProfile() {
+            if (!isMyProfile) return;
+            const updatedData = {
+                id: currentUserId,
+                displayName: document.getElementById("editNameInput").value,
+                username: document.getElementById("editUsernameInput").value,
+                bio: document.getElementById("editBioInput").value,
+                avatar: currentAvatarBase64
+            };
+            await fetch(`${API_URL}/profile/update`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updatedData)
+            });
+            location.reload();
+        }
+
+        function openDeleteModal(id) { postIdToDelete = id; document.getElementById("deleteModal").classList.add("active"); }
+        function closeDeleteModal() { document.getElementById("deleteModal").classList.remove("active"); }
+        
+        async function confirmDelete() {
+            await fetch(`${API_URL}/posts/${postIdToDelete}/${currentUserId}`, { method: 'DELETE' });
+            closeDeleteModal();
+            loadPosts();
+        }
+
+        async function handleCreatePost() {
+            const content = document.getElementById("postInput").value.trim();
+            if (!content && !selectedMediaBase64) return;
+            const res = await fetch(`${API_URL}/create-post`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: currentUserId, content, media: selectedMediaBase64 })
+            });
+            if (res.ok) {
+                document.getElementById("postInput").value = "";
+                document.getElementById("mediaPreview").style.display = "none";
+                selectedMediaBase64 = null;
+                loadPosts();
+            }
+        }
+
+        // Инициализация
+        document.addEventListener("DOMContentLoaded", () => {
+            loadProfile();
+            loadPosts();
+
+            document.getElementById("logoutBtn").onclick = () => {
+                localStorage.removeItem("currentUser");
+                window.location.href = "login.html";
+            };
+
+            document.getElementById("sendPostBtn").onclick = handleCreatePost;
+            document.getElementById("saveProfileBtn").onclick = saveProfile;
+            document.getElementById("confirmDeleteBtn").onclick = confirmDelete;
+            document.getElementById("cancelDeleteBtn").onclick = closeDeleteModal;
+            
+            document.getElementById("openEditBtn").onclick = () => {
+                if (isMyProfile) document.getElementById("editModal").classList.add("active");
+            };
+            
+            document.getElementById("cancelEditBtn").onclick = () => document.getElementById("editModal").classList.remove("active");
+
+            document.getElementById("postMediaInput").onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    selectedMediaBase64 = ev.target.result;
+                    const preview = document.getElementById("mediaPreview");
+                    preview.style.display = "block";
+                    preview.innerHTML = file.type.startsWith("image/") 
+                        ? `<img src="${selectedMediaBase64}" style="width:100%;">`
+                        : `<video src="${selectedMediaBase64}" style="width:100%;" muted></video>`;
+                };
+                reader.readAsDataURL(file);
+            };
+
+            document.getElementById("avatarInput").onchange = (e) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentAvatarBase64 = ev.target.result;
+                    document.getElementById("avatarPreview").style.backgroundImage = `url(${currentAvatarBase64})`;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameThread — Trendings</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="trending.css">
+    
+
+    <style>
+        /* Стили для динамической шапки */
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .header-profile-link:hover {
+            opacity: 0.8;
+        }
+
+        .header-avatar-mini {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-avatar-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #7c4dff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <header class="topbar">
+        <div class="logo-area" onclick="window.location.href='forum.html'" style="cursor:pointer">
+            <img src="logo.png" class="logo">
+            <span>GameThread</span>
+        </div>
+
+        <nav class="tabs">
+            <a href="forum.html">Forum</a>
+            <a class="active" href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="market.html">Market</a>
+            <a href="news.html">News</a>
+            <span class="tab-indicator"></span>
+        </nav>
+
+        <div class="auth-links" id="authSection">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="register.html" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <div class="header-divider">
+        <span></span>
+    </div>
+
+    <main class="trending-page">
+
+        <h1 class="trending-title">Тренды игровой и технологической индустрии</h1>
+
+        <div class="trending-grid">
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e" class="trend-img">
+                <div class="trend-content">
+                    <h2>Искусственный интеллект в разработке игр</h2>
+                    <p>ИИ становится одним из главных инструментов в разработке игр. Он используется для создания NPC, процедурной генерации мира, динамических квестов и адаптивного поведения противников.</p>
+                    <p>Современные игровые студии применяют нейросети для ускорения разработки уровней, текстур и даже сюжетных элементов.</p>
+                    <a href="https://www.unrealengine.com/en-US/blog" target="_blank">Подробнее →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7" class="trend-img">
+                <div class="trend-content">
+                    <h2>Unreal Engine 5</h2>
+                    <p>Unreal Engine 5 стал одним из самых популярных игровых движков. Технологии Nanite и Lumen позволяют создавать фотореалистичную графику в реальном времени.</p>
+                    <p>Многие AAA-проекты переходят на UE5 благодаря мощному рендеру, поддержке огромных миров и удобным инструментам разработки.</p>
+                    <a href="https://www.unrealengine.com" target="_blank">Официальный сайт →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704" class="trend-img">
+                <div class="trend-content">
+                    <h2>Ray Tracing и реалистичная графика</h2>
+                    <p>Ray Tracing — технология, которая имитирует поведение света в реальном мире. Благодаря ей в играх появляются реалистичные отражения, тени и освещение.</p>
+                    <p>Современные видеокарты RTX позволяют использовать трассировку лучей даже в играх реального времени.</p>
+                    <a href="https://www.nvidia.com/en-us/geforce/technologies/ray-tracing/" target="_blank">Подробнее →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" class="trend-img">
+                <div class="trend-content">
+                    <h2>Гонка видеокарт нового поколения</h2>
+                    <p>Компании NVIDIA, AMD и Intel активно конкурируют в разработке новых GPU. Производительность видеокарт растёт, а технологии рендера становятся всё сложнее.</p>
+                    <p>Новые поколения видеокарт оптимизируются не только для игр, но и для AI, рендеринга и разработки.</p>
+                    <a href="https://www.tomshardware.com" target="_blank">Новости железа →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1587202372616-b43abea06c2a" class="trend-img">
+                <div class="trend-content">
+                    <h2>Кастомные сборки ПК</h2>
+                    <p>Сборка ПК стала отдельной культурой. Пользователи создают уникальные системы с водяным охлаждением, RGB-подсветкой, вертикальными видеокартами и прозрачными корпусами.</p>
+                    <p>Для инженеров и энтузиастов это сочетание дизайна, инженерии и производительности.</p>
+                    <a href="https://pcpartpicker.com/builds/" target="_blank">Примеры сборок →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c" class="trend-img">
+                <div class="trend-content">
+                    <h2>Rust — язык системного программирования</h2>
+                    <p>Rust становится всё популярнее среди программистов. Он обеспечивает безопасность памяти и высокую производительность без сборщика мусора.</p>
+                    <p>Rust активно используют в разработке движков, сетевых сервисов и системных программ.</p>
+                    <a href="https://www.rust-lang.org" target="_blank">Официальный сайт →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420" class="trend-img">
+                <div class="trend-content">
+                    <h2>Инди-игры</h2>
+                    <p>Инди-разработчики становятся всё более влиятельными в игровой индустрии. Небольшие команды создают оригинальные проекты, которые часто становятся хитами.</p>
+                    <p>Платформы Steam и itch.io позволяют выпускать игры даже одиночным разработчикам.</p>
+                    <a href="https://store.steampowered.com" target="_blank">Steam →</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de" class="trend-img">
+                <div class="trend-content">
+                    <h2>VR и AR игры</h2>
+                    <p>Виртуальная и дополненная реальность продолжают развиваться. VR-гарнитуры становятся доступнее, а количество игр растёт.</p>
+                    <p>Разработчики экспериментируют с новыми форматами геймплея, создавая максимально immersive опыт.</p>
+                    <a href="https://www.meta.com/quest/" target="_blank">VR технологии →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="stars.js"></script>
+    <script>
+        const API_URL = "http://localhost:3000/api";
+
+        async function updateHeader() {
+            const authSection = document.getElementById("authSection");
+            const userId = localStorage.getItem("currentUser");
+
+            if (userId) {
+                try {
+                    const response = await fetch(`${API_URL}/profile/${userId}`);
+                    if (!response.ok) return;
+
+                    const user = await response.json();
+
+                    let avatarHtml = user.avatar
+                        ? `<img src="${user.avatar}" class="header-avatar-mini">`
+                        : `<div class="header-avatar-letter">${user.username.slice(0, 1)}</div>`;
+
+                    authSection.innerHTML = `
+                        <a href="profile.html?id=${userId}" class="header-profile-link">
+                            <span>Profile</span>
+                            ${avatarHtml}
+                        </a>
+                    `;
+                } catch (err) {
+                    console.error("Ошибка обновления шапки:", err);
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateHeader();
+        });
+    </script>
+</body>
+</html>

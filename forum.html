@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameThread — Forum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .header-profile-link:hover {
+            opacity: 0.8;
+        }
+
+        .header-avatar-mini {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-avatar-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #7c4dff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body class="rofloforum">
+    <canvas id="stars"></canvas>
+
+    <header class="topbar">
+        <div class="logo-area" onclick="window.location.href='forum.html'" style="cursor:pointer">
+            <img src="logo.png" class="logo" alt="Logo">
+            <span>GameThread</span>
+        </div>
+
+        <nav class="tabs">
+            <a class="active" href="forum.html">Forum</a>
+            <a href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="market.html">Market</a>
+            <a href="news.html">News</a>
+        </nav>
+
+        <div class="auth-links" id="authSection">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="register.html" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <div class="header-divider"><span></span></div>
+
+    <main class="forum-container">
+        <section id="postsFeed">
+            <div style="text-align:center; padding:50px; color:#666;">Загрузка постов...</div>
+        </section>
+    </main>
+
+    <script src="stars.js"></script>
+    
+    <script>
+        const API_URL = "http://localhost:3000/api";
+        const currentUserId = localStorage.getItem("currentUser");
+    
+        // меняем кнопки в шапке если юзер залогинен
+        async function updateHeader() {
+            const authSection = document.getElementById("authSection");
+            if (currentUserId) {
+                try {
+                    // запрашиваем инфу о себе с сервера
+                    const response = await fetch(`${API_URL}/profile/${currentUserId}`);
+                    if (!response.ok) return;
+                    const user = await response.json();
+    
+                    // если есть аватар ставим его, если нет - первую букву ника
+                    let avatarHtml = user.avatar 
+                        ? `<img src="${user.avatar}" class="header-avatar-mini">`
+                        : `<div class="header-avatar-letter">${user.username.slice(0, 1)}</div>`;
+    
+                    authSection.innerHTML = `
+                        <a href="profile.html?id=${currentUserId}" class="header-profile-link">
+                            <span>Profile</span>
+                            ${avatarHtml}
+                        </a>
+                    `;
+                } catch (err) {
+                    console.error("Ошибка обновления шапки:", err);
+                    // если сервер упал просто рисуем ссылку на профиль
+                    authSection.innerHTML = `<a href="profile.html?id=${currentUserId}" class="signup-btn">My Profile</a>`;
+                }
+            }
+        }
+    
+        // подгружаем все посты из базы
+        async function loadAllPosts() {
+            const feed = document.getElementById("postsFeed");
+            try {
+                const response = await fetch(`${API_URL}/posts`);
+                const posts = await response.json();
+    
+                if (posts.length === 0) {
+                    feed.innerHTML = '<div style="color:gray; padding:40px; text-align:center;">На форуме пока нет сообщений.</div>';
+                    return;
+                }
+    
+                // собираем карточки постов
+                feed.innerHTML = posts.map(post => {
+                    let mediaHtml = "";
+                    
+                    // проверяем что внутри media: картинка или видео
+                    if (post.media) {
+                        if (post.media.includes("data:image/")) {
+                            mediaHtml = `
+                                <div class="post-media" style="margin-top:12px; border-radius:8px; overflow:hidden; border:1px solid #333;">
+                                    <img src="${post.media}" style="width:100%; display:block;">
+                                </div>`;
+                        } else if (post.media.includes("data:video/")) {
+                            mediaHtml = `
+                                <div class="post-media" style="margin-top:12px; border-radius:8px; overflow:hidden; border:1px solid #333;">
+                                    <video src="${post.media}" controls style="width:100%; display:block;"></video>
+                                </div>`;
+                        }
+                    }
+    
+                    const avatarContent = post.authorAvatar 
+                        ? `<img src="${post.authorAvatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`
+                        : (post.author ? post.author.slice(0,2).toUpperCase() : "??");
+    
+                    return `
+                        <div class="post-card" style="background:rgba(15,15,20,0.95); border:1px solid #333; padding:20px; border-radius:12px; margin-bottom:20px; backdrop-filter: blur(5px);">
+                            <div class="post-header" style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                                <a href="profile.html?id=${post.authorId}" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                                    <div class="post-avatar" style="width:40px; height:40px; border-radius:50%; background:#444; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#fff; border:1px solid #555; overflow:hidden;">
+                                        ${avatarContent}
+                                    </div>
+                                    <div class="post-info">
+                                        <div class="post-author" style="font-weight:700; color:#fff; font-size:0.95rem;">${post.author}</div>
+                                        <div class="post-date" style="font-size:0.75rem; color:#666;">${post.created}</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="post-content" style="color:#ccc; line-height:1.5; white-space: pre-wrap; font-size:0.95rem;">${post.content}</div>
+                            ${mediaHtml}
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                console.error("Ошибка загрузки:", err);
+                feed.innerHTML = '<div style="color:#ff4d4d; text-align:center; padding:20px;">Ошибка сервера.</div>';
+            }
+        }
+    
+        // запускаем все когда страница загрузилась
+        document.addEventListener("DOMContentLoaded", () => {
+            updateHeader();
+            loadAllPosts();
+        });
+    </script>
+</body>
+</html>

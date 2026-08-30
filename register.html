@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameThread — Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header class="topbar">
+    <div class="logo-area">
+        <img src="logo.png" class="logo">
+        <span>GameThread</span>
+    </div>
+
+    <nav class="tabs">
+        <a href="forum.html">Forum</a>
+        <a href="trendings.html">Trending</a>
+        <a>Tournaments</a>
+        <a>Market</a>
+        <a>News</a>
+    </nav>
+
+    <div class="auth-links">
+        <a href="login.html" class="login-link">Sign In</a>
+        <a href="register.html" class="signup-btn">Sign Up</a>
+    </div>
+</header>
+
+<div class="header-divider"></div>
+
+<main class="wrapper">
+
+    <div class="hero-left">
+        <h1>Создай аккаунт<br>и стань частью<br>сообщества</h1>
+        <p>GameThread — место для обсуждений, турниров и игровых трендов.</p>
+    </div>
+
+    <div class="auth-box">
+        <h2>Создать аккаунт</h2>
+    
+        <input type="text" id="username" placeholder="Никнейм">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Пароль">
+        <input type="password" id="confirmPassword" placeholder="Повторите пароль">
+    
+        <div class="error-message" id="error"></div>
+    
+        <button class="main-btn" id="registerBtn">Создать аккаунт</button>
+    
+        <div class="switch-auth">
+            Уже есть аккаунт?
+            <a href="login.html">Sign In</a>
+        </div>
+    </div>
+    
+
+</main>
+
+<script src="stars.js"></script>
+<script src="main.js"></script>
+<script src="register.js"></script>
+
+
+</body>
+
+
+
+</html>

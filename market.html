@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameThread — Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="market.css">
+    
+    <style>
+        /* Стили для динамической шапки */
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .header-profile-link:hover {
+            opacity: 0.8;
+        }
+
+        .header-avatar-mini {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-avatar-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #7c4dff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="stars"></canvas>
+
+    <header class="topbar">
+        <div class="logo-area" onclick="window.location.href='forum.html'" style="cursor:pointer">
+            <img src="logo.png" class="logo">
+            <span>GameThread</span>
+        </div>
+
+        <nav class="tabs">
+            <a href="forum.html">Forum</a>
+            <a href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a class="active" href="market.html">Market</a>
+            <a href="news.html">News</a>
+        </nav>
+
+        <div class="auth-section" id="authSection">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="register.html" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <div class="header-divider">
+        <span></span>
+    </div>
+
+    <main class="market-page">
+
+<h1 class="market-title">GameThread Market</h1>
+
+<p class="market-subtitle">
+Партнёрские магазины игр, комплектующих и игровой техники
+</p>
+
+
+<div class="market-grid">
+
+
+<!-- DNS -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/DNS_logo.png">
+
+<h3>DNS</h3>
+
+<p>
+Крупный магазин компьютерной техники, игровых ПК,
+видеокарт, процессоров и периферии.
+</p>
+
+<a href="https://www.dns-shop.ru/" target="_blank">
+Перейти в магазин
+</a>
+
+</div>
+
+
+<!-- Steam -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg">
+
+<h3>Steam</h3>
+
+<p>
+Самая популярная платформа для покупки компьютерных игр,
+инди-проектов и AAA-тайтлов.
+</p>
+
+<a href="https://store.steampowered.com/" target="_blank">
+Открыть Steam
+</a>
+
+</div>
+
+
+<!-- Epic -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg">
+
+<h3>Epic Games Store</h3>
+
+<p>
+Магазин игр от Epic Games. Каждую неделю раздаются
+бесплатные игры.
+</p>
+
+<a href="https://store.epicgames.com/" target="_blank">
+Перейти в Epic
+</a>
+
+</div>
+
+
+<!-- Amazon -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg">
+
+<h3>Amazon</h3>
+
+<p>
+Мировой маркетплейс электроники, игровых аксессуаров,
+компьютеров и комплектующих.
+</p>
+
+<a href="https://www.amazon.com/" target="_blank">
+Открыть Amazon
+</a>
+
+</div>
+
+
+<!-- AliExpress -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Aliexpress_logo.svg">
+
+<h3>AliExpress</h3>
+
+<p>
+Гаджеты, аксессуары, игровые мыши, клавиатуры,
+RGB-комплектующие и электроника.
+</p>
+
+<a href="https://aliexpress.com/" target="_blank">
+Перейти в AliExpress
+</a>
+
+</div>
+
+
+<!-- Ozon -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Ozon_logo.svg">
+
+<h3>Ozon</h3>
+
+<p>
+Маркетплейс с большим выбором техники,
+игр, игровых аксессуаров и комплектующих.
+</p>
+
+<a href="https://www.ozon.ru/" target="_blank">
+Перейти в Ozon
+</a>
+
+</div>
+
+
+<!-- Newegg -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Newegg_logo.svg">
+
+<h3>Newegg</h3>
+
+<p>
+Популярный магазин компьютерных комплектующих,
+видеокарт и игровых систем.
+</p>
+
+<a href="https://www.newegg.com/" target="_blank">
+Перейти в Newegg
+</a>
+
+</div>
+
+
+<!-- G2A -->
+
+<div class="market-card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/G2A_logo.svg">
+
+<h3>G2A</h3>
+
+<p>
+Маркетплейс цифровых ключей для игр,
+программ и подписок.
+</p>
+
+<a href="https://www.g2a.com/" target="_blank">
+Перейти в G2A
+</a>
+
+</div>
+    </main>
+
+    <script src="stars.js"></script>
+    <script>
+        const API_URL = "http://localhost:3000/api";
+
+        async function updateHeader() {
+            const authSection = document.getElementById("authSection");
+            const userId = localStorage.getItem("currentUser");
+
+            if (userId) {
+                try {
+                    const response = await fetch(`${API_URL}/profile/${userId}`);
+                    if (!response.ok) return;
+                    
+                    const user = await response.json();
+
+                    // Формируем аватарку: или фото, или первая буква юзернейма
+                    let avatarHtml = user.avatar 
+                        ? `<img src="${user.avatar}" class="header-avatar-mini">`
+                        : `<div class="header-avatar-letter">${user.username.slice(0, 1)}</div>`;
+
+                    authSection.innerHTML = `
+                        <a href="profile.html?id=${userId}" class="header-profile-link">
+                            <span>Profile</span>
+                            ${avatarHtml}
+                        </a>
+                    `;
+                } catch (err) {
+                    console.error("Ошибка обновления шапки:", err);
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateHeader();
+        });
+    </script>
+</body>
+</html>

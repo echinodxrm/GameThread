@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameThread — Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <header class="topbar">
+        <div class="logo-area">
+            <img src="logo.png" class="logo">
+            <span>GameThread</span>
+        </div>
+
+        <nav class="tabs">
+            <a class="active" href="forum.html">Forum</a>
+            <a href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="market.html">Market</a>
+            <a href="news.html">News</a>
+        </nav>
+
+        <div class="auth-links">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="register.html" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <div class="header-divider">
+        <span></span>
+    </div>
+
+    <main class="wrapper">
+        <div class="hero-left">
+            <h1>Gaming.<br>Community.<br>Trends.</h1>
+            <p>Больше чем форум. Твоя компьютерная экосистема.</p>
+
+            <div class="cta">
+                <button class="primary" onclick="window.location.href='forum.html'">Начать обсуждение</button>
+                <button class="secondary" onclick="window.location.href='trendings.html'">Смотреть тренды</button>
+            </div>
+        </div>
+
+        <div class="auth-box">
+            <h2>Войти</h2>
+
+            <button class="social google">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+                Войти через Google
+            </button>
+
+            <button class="social discord">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg" class="discord-icon">
+                Войти через Discord
+            </button>
+
+            <div class="divider">или</div>
+
+            <input type="text" id="loginInput" placeholder="Email или ник">
+            <input type="password" id="passwordInput" placeholder="Пароль">
+            <div id="error" style="color: #ff4d4d; font-size: 14px; margin-bottom: 10px; min-height: 20px;"></div>
+
+            <button class="main-btn" id="loginBtn">Войти</button>
+        </div>
+    </main>
+
+    <script src="stars.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        const loginBtn = document.getElementById("loginBtn");
+        const errorDiv = document.getElementById("error");
+
+        loginBtn.addEventListener("click", async () => {
+            const emailOrNick = document.getElementById("loginInput").value.trim();
+            const password = document.getElementById("passwordInput").value.trim();
+
+            if (!emailOrNick || !password) {
+                errorDiv.textContent = "Заполните все поля";
+                return;
+            }
+
+            errorDiv.textContent = "Входим...";
+
+            try {
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: emailOrNick, 
+                        password: password 
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem("currentUser", data.userId);
+                    window.location.href = "profile.html";
+                } else {
+                    errorDiv.textContent = data.message || "Ошибка входа";
+                }
+            } catch (err) {
+                console.error("Ошибка сети:", err);
+                errorDiv.textContent = "Сервер не отвечает. Запусти node server.js!";
+            }
+        });
+        if (localStorage.getItem("currentUser")) {
+            window.location.href = "profile.html";
+        }
+    </script>
+</body>
+
+</html>

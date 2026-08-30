@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameThread — News</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="news.css">
+    
+
+    <style>
+
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .header-profile-link:hover {
+            opacity: 0.8;
+        }
+
+        .header-avatar-mini {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-avatar-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #7c4dff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+    </style>
+
+</head>
+
+<body class="page-news">
+
+    <canvas id="stars"></canvas>
+
+    <header class="topbar">
+
+        <div class="logo-area" onclick="window.location.href='forum.html'" style="cursor:pointer">
+            <img src="logo.png" class="logo">
+            <span>GameThread</span>
+        </div>
+
+        <nav class="tabs">
+
+            <a href="forum.html">Forum</a>
+            <a href="trendings.html">Trending</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="market.html">Market</a>
+            <a class="active" href="news.html">News</a>
+
+        </nav>
+
+        <div class="auth-links" id="authSection">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="register.html" class="signup-btn">Sign Up</a>
+        </div>
+
+    </header>
+
+    <div class="header-divider">
+        <span></span>
+    </div>
+
+
+    <main class="news-page">
+
+        <h1 class="news-title">Game & Tech News</h1>
+        <p class="news-subtitle">Последние новости игровой индустрии, технологий и железа</p>
+
+
+        <section class="news-hero">
+
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e">
+
+            <div class="hero-text">
+
+                <h2>Unreal Engine 5 становится стандартом индустрии</h2>
+
+                <p>
+                    Игровая индустрия стремительно переходит на Unreal Engine 5.
+                    Движок предлагает технологии Nanite и Lumen, позволяющие
+                    создавать фотореалистичную графику в реальном времени.
+                </p>
+
+                <p>
+                    Nanite позволяет использовать миллиарды полигонов без
+                    потери производительности, а Lumen обеспечивает глобальное
+                    освещение без предварительного запекания света.
+                </p>
+
+                <p>
+                    Многие AAA студии уже объявили о переходе на UE5 для
+                    разработки своих будущих проектов.
+                </p>
+
+                <a href="https://www.unrealengine.com">Источник →</a>
+
+            </div>
+
+        </section>
+
+
+
+        <h2 class="news-section-title">Игровая индустрия</h2>
+
+        <div class="news-grid">
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420">
+
+                <h3>Инди игры продолжают доминировать на Steam</h3>
+
+                <p>
+                    Инди-разработчики получают всё больше внимания
+                    благодаря оригинальным механикам и уникальному
+                    визуальному стилю.
+                </p>
+
+                <p>
+                    Платформы вроде Steam и itch.io позволяют
+                    маленьким командам выпускать проекты,
+                    которые становятся мировыми хитами.
+                </p>
+
+                <a href="https://store.steampowered.com">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de">
+
+                <h3>VR игры становятся всё популярнее</h3>
+
+                <p>
+                    Виртуальная реальность постепенно выходит
+                    на новый уровень благодаря более доступным
+                    гарнитурам и новым технологиям отслеживания.
+                </p>
+
+                <p>
+                    Разработчики экспериментируют с новыми
+                    форматами геймплея и взаимодействия
+                    с виртуальными мирами.
+                </p>
+
+                <a href="https://www.meta.com/quest/">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f">
+
+                <h3>Кроссплатформенные игры становятся стандартом</h3>
+
+                <p>
+                    Игры всё чаще позволяют игрокам с разных
+                    платформ играть вместе.
+                </p>
+
+                <p>
+                    Crossplay помогает объединить аудиторию
+                    консолей, ПК и мобильных устройств.
+                </p>
+
+                <a href="#">Подробнее →</a>
+
+            </div>
+
+        </div>
+
+
+
+        <h2 class="news-section-title">Железо</h2>
+
+        <div class="news-grid">
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704">
+
+                <h3>NVIDIA готовит новое поколение GPU</h3>
+
+                <p>
+                    Новые видеокарты обещают серьёзный скачок
+                    производительности и улучшенный ray tracing.
+                </p>
+
+                <p>
+                    Ожидается повышение энергоэффективности
+                    и увеличение производительности в AI
+                    и графических задачах.
+                </p>
+
+                <a href="https://www.nvidia.com">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1587202372616-b43abea06c2a">
+
+                <h3>Кастомные сборки ПК становятся искусством</h3>
+
+                <p>
+                    Сборка компьютеров превратилась в отдельное
+                    направление творчества.
+                </p>
+
+                <p>
+                    Моддинг, кастомные водяные системы охлаждения
+                    и RGB подсветка позволяют создавать
+                    уникальные системы.
+                </p>
+
+                <a href="https://pcpartpicker.com">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+                <h3>SSD нового поколения ускоряют игры</h3>
+
+                <p>
+                    Современные NVMe SSD позволяют
+                    значительно сократить время загрузки
+                    игр и приложений.
+                </p>
+
+                <p>
+                    Новые технологии хранения данных
+                    открывают возможности для огромных
+                    игровых миров без загрузочных экранов.
+                </p>
+
+                <a href="#">Подробнее →</a>
+
+            </div>
+
+        </div>
+
+
+
+        <h2 class="news-section-title">Программирование</h2>
+
+        <div class="news-grid">
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+
+                <h3>Rust становится одним из самых популярных языков</h3>
+
+                <p>
+                    Rust активно используется для разработки
+                    высокопроизводительных приложений
+                    и игровых движков.
+                </p>
+
+                <p>
+                    Его главная особенность — безопасность
+                    памяти без использования сборщика мусора.
+                </p>
+
+                <a href="https://www.rust-lang.org">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+                <h3>AI инструменты меняют разработку игр</h3>
+
+                <p>
+                    Искусственный интеллект используется
+                    для генерации уровней, моделей,
+                    текстур и сценариев.
+                </p>
+
+                <p>
+                    Это значительно ускоряет процесс
+                    создания игр и уменьшает затраты.
+                </p>
+
+                <a href="#">Подробнее →</a>
+
+            </div>
+
+
+
+            <div class="news-card">
+
+                <img src="https://images.unsplash.com/photo-1550439062-609e1531270e">
+
+                <h3>Новые инструменты для разработчиков</h3>
+
+                <p>
+                    Современные IDE и инструменты разработки
+                    помогают ускорить написание кода
+                    и повысить качество проектов.
+                </p>
+
+                <p>
+                    Автоматизация и AI-помощники
+                    становятся частью рабочего процесса.
+                </p>
+
+                <a href="#">Подробнее →</a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <script src="stars.js"></script>
+    <script>
+        const API_URL = "http://localhost:3000/api";
+
+        async function updateHeader() {
+            const authSection = document.getElementById("authSection");
+            const userId = localStorage.getItem("currentUser");
+
+            if (userId) {
+                try {
+                    const response = await fetch(`${API_URL}/profile/${userId}`);
+                    if (!response.ok) return;
+                    
+                    const user = await response.json();
+
+                    // Формируем аватарку: или фото, или первая буква юзернейма
+                    let avatarHtml = user.avatar 
+                        ? `<img src="${user.avatar}" class="header-avatar-mini">`
+                        : `<div class="header-avatar-letter">${user.username.slice(0, 1)}</div>`;
+
+                    authSection.innerHTML = `
+                        <a href="profile.html?id=${userId}" class="header-profile-link">
+                            <span>Profile</span>
+                            ${avatarHtml}
+                        </a>
+                    `;
+                } catch (err) {
+                    console.error("Ошибка обновления шапки:", err);
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateHeader();
+        });
+    </script>
+
+</body>
+
+</html>

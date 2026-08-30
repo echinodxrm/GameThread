@@ -1,0 +1,1254 @@
+
+
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -2;
+}
+
+/* HEADER */
+
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.logo {
+    height: 35px;
+}
+
+
+.tabs a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    position: relative;
+    cursor: pointer;
+}
+
+.tabs a.active,
+.tabs a:hover {
+    color: white;
+}
+
+.tabs a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    transition: 0.3s;
+}
+
+.tabs a:hover::after,
+.tabs a.active::after {
+    width: 100%;
+}
+
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Sign In */
+.login-link {
+    height: 38px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+
+    border-radius: 10px;
+    transition: 0.25s ease;
+}
+
+.login-link:hover {
+    background: rgba(255,255,255,0.06);
+    color: white;
+}
+
+/* Sign Up */
+.signup-btn {
+    height: 38px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    color: white;
+
+    box-shadow: 0 4px 14px rgba(124,77,255,0.35);
+    transition: 0.25s ease;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124,77,255,0.55);
+}
+
+
+/* MAIN */
+
+.wrapper {
+    padding-top: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    min-height: 100vh;
+}
+
+.hero-left h1 {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.hero-left p {
+    margin-top: 20px;
+    opacity: 0.7;
+}
+
+.cta {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.primary {
+    padding: 14px 28px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    color: white;
+    cursor: pointer;
+}
+
+.secondary {
+    padding: 14px 28px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: transparent;
+    color: white;
+}
+
+/* AUTH BOX */
+
+.auth-box {
+    width: 380px;
+    background: rgba(20,22,40,0.95);
+    backdrop-filter: blur(30px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 0 60px rgba(124,77,255,0.25);
+}
+
+.auth-box h2 {
+    margin-bottom: 20px;
+}
+
+.social {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.social img {
+    width: 20px;
+}
+
+.google {
+    background: white;
+    color: black;
+}
+
+.discord {
+    background: #5865F2;
+    color: white;
+}
+
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    opacity: 0.5;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #111320;
+    color: white;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ===== SUBTLE PREMIUM DIVIDER ===== */
+
+.header-divider {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    z-index: 9;
+
+    background: rgba(124,77,255,0.25);
+}
+
+/* мягкое движение света */
+.header-divider::after {
+    content: "";
+    position: absolute;
+    left: -30%;
+    width: 30%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(124,77,255,0.6),
+        transparent
+    );
+
+    animation: subtleSweep 6s ease-in-out infinite;
+}
+
+@keyframes subtleSweep {
+    0% { left: -30%; }
+    100% { left: 130%; }
+}
+
+
+/* ===== REGISTER PAGE ===== */
+
+.register-wrapper {
+    padding-top: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    min-height: 100vh;
+}
+
+.register-left h1 {
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.register-left p {
+    margin-top: 20px;
+    opacity: 0.7;
+    max-width: 400px;
+}
+
+.benefits {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0.85;
+}
+
+.register-box {
+    width: 400px;
+    background: rgba(20,22,40,0.95);
+    backdrop-filter: blur(30px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 0 60px rgba(124,77,255,0.25);
+}
+
+.register-box h2 {
+    margin-bottom: 20px;
+}
+
+.register-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #111320;
+    color: white;
+}
+
+.switch-auth {
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.switch-auth a {
+    color: #7c4dff;
+    text-decoration: none;
+}
+
+.profile-page {
+    padding-top: 120px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.profile-banner {
+    height: 200px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#7c4dff,#00e5ff);
+    opacity: 0.25;
+}
+
+.profile-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: -60px;
+    padding: 0 20px;
+}
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #05060d;
+    object-fit: cover;
+}
+
+
+/* ===== EMPTY PROFILE ===== */
+
+.profile-wrap {
+    padding-top: 140px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: rgba(20,22,40,0.85);
+    backdrop-filter: blur(30px);
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(124,77,255,0.1);
+}
+
+.profile-avatar-section {
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    opacity: 0.5;
+}
+
+
+/* ===== PROFILE POSTS ===== */
+
+.profile-posts {
+    margin-top: 50px;
+}
+
+.posts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.posts-header h3 {
+    font-size: 20px;
+}
+
+.create-post-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.create-post-btn:hover {
+    background: rgba(124,77,255,0.2);
+}
+
+/* Create Post Box */
+
+.create-post-box {
+    background: rgba(20,22,40,0.85);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.create-post-box textarea {
+    width: 100%;
+    min-height: 100px;
+    resize: none;
+    background: #111320;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 12px;
+    color: white;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Posts */
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post-card {
+    background: rgba(20,22,40,0.85);
+    padding: 18px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.post-card:hover {
+    background: rgba(30,32,55,0.9);
+}
+
+.empty-posts {
+    opacity: 0.5;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+.error-message {
+    color: #ff5c5c;
+    font-size: 13px;
+    min-height: 18px;
+    margin: 10px 0;
+}
+
+/* ===== CLEAN PROFILE PAGE ===== */
+/* ===== PROFILE PAGE ===== */
+
+.profile-page-clean{
+    padding-top:120px;
+    max-width:900px;
+    margin:0 auto;
+}
+
+/* banner */
+
+.profile-clean-banner{
+    height:240px;
+    border-radius:24px;
+    background:linear-gradient(135deg,#7c4dff,#00e5ff);
+    opacity:.25;
+}
+
+/* content */
+
+.profile-clean-content{
+    padding:0 25px;
+}
+
+/* avatar + button row */
+
+.profile-clean-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:-70px;
+}
+
+/* avatar */
+
+.profile-clean-avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid #05060d;
+    background:#222;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+}
+
+.profile-clean-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ===== FIXED EDIT MODAL ===== */
+
+
+.edit-modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.edit-modal-content {
+    width: 420px;
+    max-width: 90%;
+    background: rgba(20,22,40,0.98);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 60px rgba(124,77,255,0.25);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-page-clean {
+    width: 100%;
+}
+
+.profile-clean-content {
+    width: 100%;
+}
+.profile-clean-info {
+    margin-top: 20px;
+}
+
+.profile-clean-name {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.profile-clean-username {
+    margin-top: 6px;
+    opacity: 0.6;
+}
+
+.profile-clean-meta {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.5;
+}
+
+.profile-clean-stats {
+    margin-top: 18px;
+    display: flex;
+    gap: 30px;
+    font-size: 15px;
+}
+/* ==== MODAL ANIMATION ==== */
+
+
+.edit-modal {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(124,77,255,0.2),
+        rgba(0,0,0,0.75)
+    );
+    backdrop-filter: blur(14px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.edit-modal.active {
+    display: flex;
+}
+
+.edit-modal-content {
+    width: 500px;
+    max-width: 92%;
+    padding: 45px;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(25,28,60,0.95),
+        rgba(15,17,35,0.95)
+    );
+
+    box-shadow:
+        0 40px 120px rgba(0,0,0,0.7),
+        0 0 80px rgba(124,77,255,0.2);
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.edit-avatar-preview {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7c4dff,#00e5ff);
+    background-size: cover;
+    background-position: center;
+    border: 4px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 0 40px rgba(124,77,255,0.5),
+        0 0 80px rgba(0,229,255,0.2);
+
+    margin: 0 auto 10px;
+}
+
+.edit-modal-content input,
+.edit-modal-content textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: white;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.edit-modal-content input:focus,
+.edit-modal-content textarea:focus {
+    outline: none;
+    border-color: #7c4dff;
+    box-shadow: 0 0 20px rgba(124,77,255,0.5);
+}
+.primary-btn {
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    box-shadow: 0 10px 25px rgba(124,77,255,0.4);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 35px rgba(124,77,255,0.6);
+}
+
+.secondary-btn {
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+.custom-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.upload-btn {
+    padding: 10px 20px;
+    border-radius: 14px;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 6px 20px rgba(124,77,255,0.4);
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(124,77,255,0.6);
+}
+
+#fileName {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* ===== APP GRID ===== */
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 140px auto 0;
+    padding: 0 40px;
+}
+
+/* ===== SIDEBAR ===== */
+
+.left-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-item {
+    padding: 12px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    opacity: 0.7;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: rgba(124,77,255,0.15);
+    opacity: 1;
+}
+
+.sidebar-post-btn {
+    margin-top: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #05060d;
+    color: white;
+}
+
+/* ===== HEADER ===== */
+
+.topbar {
+    position: fixed;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    background: rgba(10,12,25,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.logo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(90deg,#7c4dff,#00e5ff);
+}
+
+.tabs {
+    display: flex;
+    gap: 30px;
+}
+
+.tabs a {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.tabs a.active,
+.tabs a:hover {
+    opacity: 1;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+}
+
+.profile-avatar-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7c4dff,#00e5ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* ===== LAYOUT ===== */
+
+.tabs{
+position:relative;
+display:flex;
+gap:30px;
+}
+
+.tab-indicator{
+position:absolute;
+bottom:-6px;
+height:2px;
+background:linear-gradient(90deg,#6ef2ff,#a970ff);
+transition:all .3s ease;
+}
+
+/* LOADER */
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#05060d;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+z-index:99999;
+
+transition:opacity .6s ease;
+}
+
+#loader.hide{
+opacity:0;
+pointer-events:none;
+}
+
+/* текст */
+
+/* контейнер форума */
+
+/* PROFILE PAGE ONLY */
+
+.profilepagee .forum-container{
+width:900px;
+max-width:95%;
+margin:120px auto 80px auto;
+}
+
+/* ===== СОЗДАНИЕ ПОСТА ===== */
+
+.profilepagee .post-creation{
+
+background:rgba(20,20,35,0.75);
+border:1px solid rgba(255,255,255,0.08);
+
+border-radius:18px;
+
+padding:22px;
+
+margin-bottom:30px;
+
+backdrop-filter:blur(10px);
+
+transition:.3s;
+
+}
+
+.profilepagee .post-creation:hover{
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.6),
+0 0 20px rgba(110,242,255,0.15);
+
+}
+
+/* TEXTAREA */
+
+.profilepagee #postInput{
+
+width:100%;
+
+min-height:120px;
+
+resize:none;
+
+margin-bottom:12px;
+
+padding:14px;
+
+border-radius:12px;
+
+background:rgba(10,10,20,0.6);
+border:1px solid rgba(255,255,255,0.05);
+
+color:white;
+
+font-family:'Inter',sans-serif;
+font-size:14px;
+
+outline:none;
+
+transition:.25s;
+
+}
+
+.profilepagee #postInput:focus{
+
+border-color:#6ef2ff;
+
+box-shadow:0 0 10px rgba(110,242,255,0.4);
+
+}
+
+/* MEDIA PREVIEW */
+
+.profilepagee #mediaPreview{
+
+margin-top:12px;
+
+display:none;
+
+border-radius:12px;
+
+overflow:hidden;
+
+}
+
+.profilepagee #mediaPreview img,
+.profilepagee #mediaPreview video{
+
+max-width:100%;
+
+border-radius:12px;
+
+}
+
+/* ACTIONS */
+
+.profilepagee .post-actions{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:15px;
+
+}
+
+/* ATTACH BUTTON */
+
+.profilepagee .attach-media label{
+
+cursor:pointer;
+
+font-size:0.9rem;
+
+color:#9aa0a6;
+
+transition:.2s;
+
+display:flex;
+
+align-items:center;
+
+gap:6px;
+
+}
+
+.profilepagee .attach-media label:hover{
+
+color:#6ef2ff;
+
+}
+
+/* POST BUTTON */
+
+.profilepagee #sendPostBtn{
+
+background:linear-gradient(90deg,#6ef2ff,#a970ff);
+
+border:none;
+
+border-radius:10px;
+
+padding:9px 20px;
+
+font-weight:600;
+
+color:white;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.profilepagee #sendPostBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 6px 20px rgba(110,242,255,0.4);
+
+}
+
+body.rofloforum main{
+    padding-top:120px;
+}
+
+body.rofloforum .forum-container{
+    max-width:850px;
+    margin:0 auto;
+}
+
+
+/* ===== LOGOUT BUTTON BOTTOM ===== */
+
+
+#logoutBtn:hover{
+    background:rgba(255,77,77,0.15);
+}
+
+/* Сдвиг кнопки Edit profile ниже */
+
+.profile-clean-edit-btn{
+    margin-top: 70px;
+}
+/* БОЛЬШЕ БАННЕР */
+
+.profile-clean-banner{
+    height:280px;
+}
+.profile-page-clean{
+    max-width:900px;
+}
+.profile-clean-banner{
+    width:100%;
+}
+/* ===== PROFILE INFO IMPROVEMENT ===== */
+
+.profile-clean-info{
+    margin-top:15px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+/* имя */
+
+.profile-clean-name{
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+/* username */
+
+.profile-clean-username{
+    font-size:16px;
+    color:#9aa0a6;
+}
+
+/* joined */
+
+.profile-clean-meta{
+    font-size:14px;
+    color:#7a7f85;
+    margin-top:4px;
+}
+
+/* stats */
+
+.profile-clean-stats{
+    margin-top:12px;
+    display:flex;
+    gap:28px;
+    font-size:15px;
+}
+
+.profile-clean-stats span{
+    color:#cfcfcf;
+}
+
+.profile-clean-stats b{
+    color:white;
+}
+/* ===== PROFILE CLEAN STYLE ===== */
+
+.profile-clean-info{
+    margin-top:18px;
+    padding:0;
+
+    background:none;
+    box-shadow:none;
+    backdrop-filter:none;
+
+    max-width:none;
+}
+
+/* имя */
+
+.profile-clean-name{
+    font-size:34px;
+    font-weight:700;
+}
+
+/* username */
+
+.profile-clean-username{
+    margin-top:4px;
+    color:#9aa0a6;
+}
+
+/* joined */
+
+.profile-clean-meta{
+    margin-top:8px;
+    color:#6f747a;
+    font-size:14px;
+}
+
+/* stats */
+
+.profile-clean-stats{
+    margin-top:14px;
+    display:flex;
+    gap:28px;
+    font-size:15px;
+}
+
+.profile-clean-stats span{
+    color:#cfcfcf;
+}
+
+
+/* ПРИНУДИТЕЛЬНЫЙ СБРОС СТАРЫХ СТИЛЕЙ */
+
+.profile-clean-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    margin-top: -80px !important;
+    padding: 0 25px !important;
+}
+
+.profile-management-btns {
+    display: flex !important;
+    gap: 12px !important;
+    margin-bottom: 15px !important;
+    margin-top: 0 !important; /* Убирает сдвиг вниз */
+}
+
+/* Сбрасываем кнопку Logout, которая улетала вниз */
+#logoutBtn {
+    margin:120px auto 40px auto;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 10px 26px;
+
+    border-radius: 12px;
+    border: 1px solid #ff4d4d;
+
+    background: transparent;
+    color: #ff4d4d;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+#logoutBtn:hover {
+    background: rgba(255,77,77,0.15);
+}
+
+/* Сбрасываем кнопку Edit, которая была ниже аватара */
+.profile-clean-edit-btn {
+    margin-top: 0 !important; /* Убирает 70px */
+    display: inline-flex !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    background: transparent !important;
+}
+
+/* Общий стиль для кнопок в ряд */
+.profile-clean-edit-btn, #logoutBtn {
+    padding: 8px 20px !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    height: 38px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
+
